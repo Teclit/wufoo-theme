@@ -1,5 +1,5 @@
 /*
- * Conference 2027 — Rome V8.2
+ * Conference 2027 — Rome V8.3
  * Standalone Wufoo stylesheet. Replace the old CSS, do NOT append.
  * Based on V7: same Wufoo selectors, new look (maroon and gold from the banner).
  * To change images, colours or spacing, edit only the :root block.
@@ -29,6 +29,12 @@
   --accent-hover: #54190d;
   --accent-soft: #fbf6f4;
   --gold: #b5832e;
+  --brand-green: #43B02A;
+  --brand-red: #E4002B;
+  --brand-blue: #418FDE;
+  --brand-yellow: #FFC72C;
+  /* The four brand colours side by side: the line along the bottom of the banner */
+  --brand-stripe: linear-gradient(90deg, var(--brand-green) 0% 25%, var(--brand-red) 25% 50%, var(--brand-blue) 50% 75%, var(--brand-yellow) 75% 100%);
   --border: #8f8079;
   --line: #e2dcd7;
   --panel: #f7f5f3;
@@ -84,7 +90,8 @@ body::before {
   display: block;
   aspect-ratio: var(--banner-ratio);
   margin: 0;
-  border-bottom: 3px solid var(--gold);
+  border-bottom: 7px solid transparent;
+  border-image: var(--brand-stripe) 0 0 1 0;
   border-radius: var(--card-radius) var(--card-radius) 0 0;
   background: var(--banner-image) center / cover no-repeat;
 }
