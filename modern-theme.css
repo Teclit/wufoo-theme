@@ -1,5 +1,5 @@
 /*
- * Conference 2027 — Rome V8.1
+ * Conference 2027 — Rome V8.2
  * Standalone Wufoo stylesheet. Replace the old CSS, do NOT append.
  * Based on V7: same Wufoo selectors, new look (maroon and gold from the banner).
  * To change images, colours or spacing, edit only the :root block.
@@ -376,20 +376,22 @@ form.wufoo,
   text-align: center;
 }
 
-/* First and last name share one row, captions below. They wrap onto separate
-   rows when the screen is too narrow, or when Title/Suffix are enabled. */
+/* First and last name each take a full line, with the caption below the box.
+   The bottom margin keeps "First" visibly attached to its own box. */
 .wufoo li.name > span, #container form li.name > span {
-  flex: 1 1 125px;
+  flex: 0 0 100%;
+  width: 100% !important;
 }
 @supports selector(li:has(input.fn)) {
-  .wufoo li:has(> span > input.fn), #container form li:has(> span > input.fn) {
-    column-gap: 14px !important;
-  }
   .wufoo li:has(input.fn) > span:has(> input),
   .wufoo li:has(input.ln) > span:has(> input),
   #container form li:has(input.fn) > span:has(> input),
   #container form li:has(input.ln) > span:has(> input) {
-    flex: 1 1 125px;
+    flex: 0 0 100%;
+    width: 100% !important;
+  }
+  .wufoo li > span:has(> input.fn), #container form li > span:has(> input.fn) {
+    margin-bottom: 10px !important;
   }
   .wufoo li:has(input.fn) span > input,
   .wufoo li:has(input.ln) span > input,
